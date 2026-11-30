@@ -1,192 +1,654 @@
-<header>
-        <h1>Privacy Policy</h1>
-        <p>This Application collects some Personal Data from its Users.</p>
-    </header>
-<section>
-        <h2>Applications Following This Policy</h2>
-        <p style="text-align: center;">All applications listed below adhere to this privacy policy:</p>
-        
-        <div class="apps-list">
-            <div class="app-card">
-                <a href="https://play.google.com/store/apps/details?id=world.global.stock.market" target="_blank">Global Indices/Stocks Update</a>
-            </div>
-            <div class="app-card">
-                <a href="https://play.google.com/store/apps/details?id=nse.bse.indian.stock" target="_blank">Indian Stock Market Live</a>
-            </div>
-            <div class="app-card">
-                <a href="https://play.google.com/store/apps/details?id=singapore.stock.market.live" target="_blank">Singapore Stock Market</a>
-            </div>
-            <div class="app-card">
-                <a href="https://play.google.com/store/apps/details?id=london.stock.market.live" target="_blank">London Stock Market</a>
-            </div>
-            <div class="app-card">
-                <a href="https://play.google.com/store/apps/details?id=com.nysestock.exchange" target="_blank">Newyork Stock Market</a>
-            </div>
-            <div class="app-card">
-                <a href="https://play.google.com/store/apps/details?id=canadian.stock.market.live" target="_blank">Canada Stock Market</a>
-            </div>
-            <div class="app-card">
-                <a href="https://play.google.com/store/apps/details?id=asx.stock.market.live" target="_blank">Australian Stock Market</a>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyStockInfo.com - Download Stock Market Apps</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #059669;
+            --accent: #f97316;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --text: #374151;
+            --border: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, #f3f4f6 0%, #ffffff 100%);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-left: 1.5rem;
+        }
+
+        .nav-link:hover {
+            color: var(--accent) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+            opacity: 0.95;
+        }
+
+        /* Main Container */
+        .container-main {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: #6b7280;
+        }
+
+        /* App Cards */
+        .app-card {
+            height: 100%;
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            background: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .app-card-img {
+            height: 200px;
+            object-fit: cover;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-card-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .app-card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .app-description {
+            font-size: 0.95rem;
+            color: #6b7280;
+            margin-bottom: 1.2rem;
+            flex-grow: 1;
+            line-height: 1.7;
+        }
+
+        .app-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .badge-custom {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.8rem;
+            background: var(--light);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .store-link {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .store-link:hover {
+            transform: scale(1.05);
+        }
+
+        .app-store-btn {
+            height: 45px;
+            object-fit: contain;
+            transition: all 0.3s ease;
+        }
+
+        .store-link:hover .app-store-btn {
+            filter: brightness(0.9);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-section h3 {
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: var(--accent);
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-chart-line"></i>
+                MyStockInfo
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="privacy.php">
+                            <i class="fas fa-shield-alt"></i> Privacy Policy
+                        </a>
+                    </li>
+                </ul>
             </div>
         </div>
-    </section>
-<section>
-        <h2>Policy Summary</h2>
-        <div class="content-block">
-            <h3>Personal Data Collected</h3>
-            <p>We collect the following types of personal data for the purposes listed below:</p>
-            
-            <div class="policy-summary">
-                <h4>Advertising</h4>
-                <p><strong>AdMob</strong></p>
-                <p>Personal Data: Cookies and Usage data</p>
-            </div>
-            
-            <div class="policy-summary">
-                <h4>Analytics</h4>
-                <p><strong>Google Analytics</strong></p>
-                <p>Personal Data: Cookies and Usage data</p>
-            </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Track Global Stock Markets</h1>
+            <p>Real-time stock prices, market news, and portfolio management for investors worldwide</p>
         </div>
-    </section>
-<section>
-        <h2>Full Policy Details</h2>
-        
-        <div class="content-block">
-            <h3>Types of Data Collected</h3>
-            <p>Among the types of Personal Data that this Application collects, by itself or through third parties, there are: Cookies, Usage Data, User Email, User ID, and Device ID.</p>
-            <p>Other Personal Data collected may be described in other sections of this privacy policy or by dedicated explanation text contextually with the Data collection.</p>
-            <p>The Personal Data may be freely provided by the User, or collected automatically when using this Application.</p>
-            <p>Any use of Cookies – or of other tracking tools – by this Application or by the owners of third party services used by this Application, unless stated otherwise, serves to identify Users and remember their preferences, for the sole purpose of providing the service required by the User.</p>
-            <p>Failure to provide certain Personal Data may make it impossible for this Application to provide its services.</p>
-            <p>Users are responsible for any Personal Data of third parties obtained, published or shared through this Application and confirm that they have the third party's consent to provide the Data to the Owner.</p>
-        </div>
-        
-        <div class="content-block">
-            <h3>Mode and Place of Processing the Data</h3>
-            <h4>Methods of processing</h4>
-            <p>The Data Controller processes the Data of Users in a proper manner and shall take appropriate security measures to prevent unauthorized access, disclosure, modification, or unauthorized destruction of the Data.</p>
-            <p>The Data processing is carried out using computers and/or IT enabled tools, following organizational procedures and modes strictly related to the purposes indicated. In addition to the Data Controller, in some cases, the Data may be accessible to certain types of persons in charge, involved with the operation of the site (administration, sales, marketing, legal, system administration) or external parties (such as third party technical service providers, mail carriers, hosting providers, IT companies, communications agencies) appointed, if necessary, as Data Processors by the Owner. The updated list of these parties may be requested from the Data Controller at any time.</p>
-            
-            <h4>Place</h4>
-            <p>The Data is processed at the Data Controller's operating offices and in any other places where the parties involved with the processing are located. For further information, please contact the Data Controller.</p>
-            
-            <h4>Retention time</h4>
-            <p>The Data is kept for the time necessary to provide the service requested by the User, or stated by the purposes outlined in this document, and the User can always request that the Data Controller suspend or remove the data.</p>
-        </div>
-        
-        <div class="content-block">
-            <h3>The Use of the Collected Data</h3>
-            <p>The Data concerning the User is collected to allow the Owner to provide its services, as well as for the following purposes: Analytics, Advertising, Account Management, and User Communication.</p>
-            <p>The Personal Data used for each purpose is outlined in the specific sections of this document.</p>
-        </div>
-        
-        <div class="content-block">
-            <h3>Detailed Information on Data Processing</h3>
-            <h4>Account Management and User Communication</h4>
-            <p>This type of service allows the Application to manage user accounts and communicate with users through email.</p>
-            <ul>
-                <li><strong>User Email and User ID</strong></li>
-                <li>Personal Data collected: User Email and User ID</li>
-                <li>Purpose: To identify users, personalize content, provide login access, and communicate about updates, support, or promotional content.</li>
-                <li>Place of processing: As specified in this policy.</li>
-            </ul>
-            
-            <h4>Device Identification</h4>
-            <p>The Application may collect and use a unique identifier associated with the user's device for analytics and fraud prevention.</p>
-            <ul>
-                <li><strong>Device ID</strong></li>
-                <li>Personal Data collected: Device ID</li>
-                <li>Purpose: Analytics, tracking, app performance, fraud detection.</li>
-                <li>Place of processing: As specified in this policy.</li>
-            </ul>
-            
-            <h4>Advertising</h4>
-            <p>This type of services allows User Data to be utilized for advertising communication purposes displayed in the form of banners and other advertisements on this Application, possibly based on User interests.</p>
-            <p>This does not mean that all Personal Data are used for this purpose. Information and conditions of use are shown below.</p>
-            <p>Some of the services listed below may use Cookies to identify Users or they may use the behavioral retargeting technique, i.e. displaying ads tailored to the User's interests and behavior, including those detected outside this Application. For more information, please check the privacy policies of the relevant services.</p>
-            
-            <div class="policy-summary">
-                <p><strong>AdMob (AdMob Google Inc.)</strong></p>
-                <p>AdMob is an advertising service provided by AdMob Google Inc.</p>
-                <p>Personal Data collected: Cookies and Usage data.</p>
-                <p>Place of processing: US – <a href="https://www.google.com/policies/technologies/ads/" target="_blank">Privacy Policy</a></p>
-            </div>
-            
-            <h4>Analytics</h4>
-            <p>The services contained in this section enable the Owner to monitor and analyze web traffic and can be used to keep track of User behavior.</p>
-            
-            <div class="policy-summary">
-                <p><strong>Google Analytics (Google Inc.)</strong></p>
-                <p>Google Analytics is a web analysis service provided by Google Inc. ("Google"). Google utilizes the Data collected to track and examine the use of this Application, to prepare reports on its activities and share them with other Google services.</p>
-                <p>Google may use the Data collected to contextualize and personalize the ads of its own advertising network.</p>
-                <p>Personal Data collected: Cookies and Usage data.</p>
-                <p>Place of processing: US – <a href="https://www.google.com/intl/en/policies/privacy/" target="_blank">Privacy Policy</a> – <a href="https://tools.google.com/dlpage/gaoptout?hl=en" target="_blank">Opt Out</a></p>
-            </div>
-        </div>
-        
-        <div class="content-block">
-            <h3>Additional Information</h3>
-            <h4>Legal action</h4>
-            <p>The User's Personal Data may be used for legal purposes by the Data Controller, in Court or in the stages leading to possible legal action arising from improper use of this Application or the related services.</p>
-            <p>The User declares to be aware that the Data Controller may be required to reveal personal data upon request of public authorities.</p>
-            
-            <h4>Additional information about User's Personal Data</h4>
-            <p>In addition to the information contained in this privacy policy, this Application may provide the User with additional and contextual information concerning particular services or the collection and processing of Personal Data upon request.</p>
-            
-            <h4>System logs and maintenance</h4>
-            <p>For operation and maintenance purposes, this Application and any third party services may collect files that record interaction with this Application (System logs) or use for this purpose other Personal Data (such as IP Address).</p>
-            <p>The system logs may also include Device ID and User ID for diagnostic and security purposes.</p>
-            
-            <h4>Information not contained in this policy</h4>
-            <p>More details concerning the collection or processing of Personal Data may be requested from the Data Controller at any time. Please see the contact information at the beginning of this document.</p>
-            
-            <h4>The rights of Users</h4>
-            <p>Users have the right, at any time, to know whether their Personal Data has been stored and can consult the Data Controller to learn about their contents and origin, to verify their accuracy or to ask for them to be supplemented, cancelled, updated or corrected, or for their transformation into anonymous format or to block any data held in violation of the law, as well as to oppose their treatment for any and all legitimate reasons. Requests should be sent to the Data Controller at the contact information set out above.</p>
-            
-            <p>This Application does not support "Do Not Track" requests.</p>
-            <p>To determine whether any of the third party services it uses honor the "Do Not Track" requests, please read their privacy policies.</p>
-            
-            <h4>Changes to this privacy policy</h4>
-            <p>The Data Controller reserves the right to make changes to this privacy policy at any time by giving notice to its Users on this page. It is strongly recommended to check this page often, referring to the date of the last modification listed at the bottom. If a User objects to any of the changes to the Policy, the User must cease using this Application and can request that the Data Controller remove the Personal Data. Unless stated otherwise, the then-current privacy policy applies to all Personal Data the Data Controller has about Users.</p>
-        </div>
-        
-        <div class="content-block">
-            <h3>Definitions and Legal References</h3>
-            <dl class="definition-list">
-                <dt>Personal Data (or Data)</dt>
-                <dd>Any information regarding a natural person, a legal person, an institution or an association, which is, or can be, identified, even indirectly, by reference to any other information, including a personal identification number.</dd>
-                
-                <dt>Usage Data</dt>
-                <dd>Information collected automatically from this Application (or third party services employed in this Application), which can include: the IP addresses or domain names of the computers utilized by the Users who use this Application, the URI addresses (Uniform Resource Identifier), the time of the request, the method utilized to submit the request to the server, the size of the file received in response, the numerical code indicating the status of the server's answer (successful outcome, error, etc.), the country of origin, the features of the browser and the operating system utilized by the User, the various time details per visit (e.g., the time spent on each page within the Application) and the details about the path followed within the Application with special reference to the sequence of pages visited, and other parameters about the device operating system and/or the User's IT environment.</dd>
-                
-                <dt>User</dt>
-                <dd>The individual using this Application, which must coincide with or be authorized by the Data Subject, to whom the Personal Data refers.</dd>
-                
-                <dt>Data Subject</dt>
-                <dd>The legal or natural person to whom the Personal Data refers.</dd>
-                
-                <dt>Data Processor (or Data Supervisor)</dt>
-                <dd>The natural person, legal person, public administration or any other body, association or organization authorized by the Data Controller to process the Personal Data in compliance with this privacy policy.</dd>
-                
-                <dt>Data Controller (or Owner)</dt>
-                <dd>The natural person, legal person, public administration or any other body, association or organization with the right, also jointly with another Data Controller, to make decisions regarding the purposes, and the methods of processing of Personal Data and the means used, including the security measures concerning the operation and use of this Application. The Data Controller, unless otherwise specified, is the Owner of this Application.</dd>
-                
-                <dt>This Application</dt>
-                <dd>The hardware or software tool by which the Personal Data of the User is collected.</dd>
-                
-                <dt>Cookies</dt>
-                <dd>Small piece of data stored in the User's device.</dd>
-            </dl>
-            
-            <h4>Legal information</h4>
-            <p>Notice to European Users: this privacy statement has been prepared in fulfillment of the obligations under Art. 10 of EC Directive n. 95/46/EC, and under the provisions of Directive 2002/58/EC, as revised by Directive 2009/136/EC, on the subject of Cookies.</p>
-            <p>This privacy policy relates solely to this Application.</p>
-        </div>
-    </section>
-<div class="contact-box">
-        <h3>Contact Us</h3>
-        <p>If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us:</p>
-        <a href="mailto:sunitash190@gmail.com">sunitash190@gmail.com</a>
     </div>
-<p class="last-updated">Last updated: October 26, 2023</p>
+
+    <!-- Main Content -->
+    <div class="container container-main">
+        <div class="section-title">
+            <h2>Download Our Stock Market Apps</h2>
+            <p>Available on iOS and Android</p>
+        </div>
+
+        <div class="row" <!--="" app="" 1:="" indian="" stock="" market="" --="">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card app-card">
+                    <img src="img/apps/ism.jpg" class="app-card-img" alt="Indian Stock Market">
+                    <div class="app-card-body">
+                        <h5 class="app-title"><i class="fas fa-chart-pie"></i> Indian Stock Market</h5>
+                        <div class="app-badges">
+                            <span class="badge-custom"><i class="fas fa-india"></i> NSE/BSE</span>
+                            <span class="badge-custom"><i class="fas fa-bolt"></i> Real-time</span>
+                        </div>
+                        <p class="app-description">Stay updated with real-time stock market data from India's leading exchanges. Get detailed insights, live stock prices, market news, and personalized portfolio tracking.</p>
+                        <div class="download-buttons">
+                            <a href="https://play.google.com/store/apps/details?id=nse.bse.indian.stock" target="_blank" class="store-link">
+                                <img src="img/google.png" alt="Google Play" class="app-store-btn">
+                            </a>
+                            <a href="https://apps.apple.com/in/app/indian-stock-market-live/id1578170509" target="_blank" class="store-link">
+                                <img src="img/apple.png" alt="Apple App Store" class="app-store-btn">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App 2: Global Stock Market -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card app-card">
+                    <img src="img/apps/gsm.jpg" class="app-card-img" alt="Global Stock Market">
+                    <div class="app-card-body">
+                        <h5 class="app-title"><i class="fas fa-globe"></i> Global Stock Market</h5>
+                        <div class="app-badges">
+                            <span class="badge-custom"><i class="fas fa-world"></i> Worldwide</span>
+                            <span class="badge-custom"><i class="fas fa-sync-alt"></i> Live Prices</span>
+                        </div>
+                        <p class="app-description">Track global stock markets with comprehensive data. Access real-time stock prices, financial news, market analysis, and customize your watchlist for key market movements.</p>
+                        <div class="download-buttons">
+                            <a href="https://play.google.com/store/apps/details?id=world.global.stock.market" target="_blank" class="store-link">
+                                <img src="img/google.png" alt="Google Play" class="app-store-btn">
+                            </a>
+                            <a href="https://apps.apple.com/in/app/global-stock-market/id1577074465" target="_blank" class="store-link">
+                                <img src="img/apple.png" alt="Apple App Store" class="app-store-btn">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App 3: Australia Stock Market -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card app-card">
+                    <img src="img/apps/aus.png" class="app-card-img" alt="Australia Stock Market">
+                    <div class="app-card-body">
+                        <h5 class="app-title"><i class="fas fa-chart-bar"></i> ASX Market Live</h5>
+                        <div class="app-badges">
+                            <span class="badge-custom"><i class="fas fa-flag"></i> ASX</span>
+                            <span class="badge-custom"><i class="fas fa-bell"></i> Alerts</span>
+                        </div>
+                        <p class="app-description">Monitor and manage investments on the Australian Securities Exchange. Access real-time stock prices, market news, detailed analysis, portfolio tracking, and price change alerts.</p>
+                        <div class="download-buttons">
+                            <a href="https://play.google.com/store/apps/details?id=asx.stock.market.live" target="_blank" class="store-link">
+                                <img src="img/google.png" alt="Google Play" class="app-store-btn">
+                            </a>
+                            <a href="https://apps.apple.com/in/app/australia-stock-market/id1587480202" target="_blank" class="store-link">
+                                <img src="img/apple.png" alt="Apple App Store" class="app-store-btn">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App 4: Canada Stock Market -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card app-card">
+                    <img src="img/apps/can.png" class="app-card-img" alt="Canada Stock Market">
+                    <div class="app-card-body">
+                        <h5 class="app-title"><i class="fas fa-leaf"></i> Canadian Market Live</h5>
+                        <div class="app-badges">
+                            <span class="badge-custom"><i class="fas fa-map"></i> TSX</span>
+                            <span class="badge-custom"><i class="fas fa-chart-line"></i> Analysis</span>
+                        </div>
+                        <p class="app-description">Stay on top of the Canadian stock market. Access real-time stock prices, market news, in-depth analysis from the Toronto Stock Exchange, watchlist management, and notifications.</p>
+                        <div class="download-buttons">
+                            <a href="https://play.google.com/store/apps/details?id=canadian.stock.market.live" target="_blank" class="store-link">
+                                <img src="img/google.png" alt="Google Play" class="app-store-btn">
+                            </a>
+                            <a href="https://apps.apple.com/in/app/canada-stock-market-live/id1587484206" target="_blank" class="store-link">
+                                <img src="img/apple.png" alt="Apple App Store" class="app-store-btn">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App 5: London Stock Market -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card app-card">
+                    <img src="img/apps/lon.png" class="app-card-img" alt="London Stock Market">
+                    <div class="app-card-body">
+                        <h5 class="app-title"><i class="fas fa-crown"></i> London Stock Market</h5>
+                        <div class="app-badges">
+                            <span class="badge-custom"><i class="fas fa-stock"></i> FTSE</span>
+                            <span class="badge-custom"><i class="fas fa-newspaper"></i> News</span>
+                        </div>
+                        <p class="app-description">Get real-time stock market updates with comprehensive coverage. Features live quotes, in-depth analysis, market news, portfolio customization, and alerts for informed investment decisions.</p>
+                        <div class="download-buttons">
+                            <a href="https://play.google.com/store/apps/details?id=london.stock.market.live" target="_blank" class="store-link">
+                                <img src="img/google.png" alt="Google Play" class="app-store-btn">
+                            </a>
+                            <a href="https://apps.apple.com/in/app/london-stock-market-live/id1587489011" target="_blank" class="store-link">
+                                <img src="img/apple.png" alt="Apple App Store" class="app-store-btn">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App 6: NYSE Stock Market -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card app-card">
+                    <img src="img/apps/nyse.jpg" class="app-card-img" alt="NYSE Stock Market">
+                    <div class="app-card-body">
+                        <h5 class="app-title"><i class="fas fa-building"></i> NYSE Stock Market</h5>
+                        <div class="app-badges">
+                            <span class="badge-custom"><i class="fas fa-landmark"></i> NYSE</span>
+                            <span class="badge-custom"><i class="fas fa-dollar-sign"></i> US Market</span>
+                        </div>
+                        <p class="app-description">Stay ahead in the financial market with real-time updates on stock prices, comprehensive analysis, and financial news. Track favorite stocks, manage portfolios, and receive significant market movement alerts.</p>
+                        <div class="download-buttons">
+                            <a href="https://play.google.com/store/apps/details?id=com.nysestock.exchange" target="_blank" class="store-link">
+                                <img src="img/google.png" alt="Google Play" class="app-store-btn">
+                            </a>
+                            <a href="https://apps.apple.com/us/app/nyse-market-live/id1234567890" target="_blank" class="store-link">
+                                <img src="img/apple.png" alt="Apple App Store" class="app-store-btn">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App 7: Singapore Stock Market -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card app-card">
+                    <img src="img/apps/sing.png" class="app-card-img" alt="Singapore Stock Market">
+                    <div class="app-card-body">
+                        <h5 class="app-title"><i class="fas fa-city"></i> Singapore Market Live</h5>
+                        <div class="app-badges">
+                            <span class="badge-custom"><i class="fas fa-exchange-alt"></i> SGX</span>
+                            <span class="badge-custom"><i class="fas fa-mobile-alt"></i> Mobile</span>
+                        </div>
+                        <p class="app-description">Stay updated with real-time stock data from the Singapore Exchange. Access live stock prices, market news, detailed analysis, portfolio management, and alerts for market movements.</p>
+                        <div class="download-buttons">
+                            <a href="https://play.google.com/store/apps/details?id=singapore.stock.market.live" target="_blank" class="store-link">
+                                <img src="img/google.png" alt="Google Play" class="app-store-btn">
+                            </a>
+                            <a href="https://apps.apple.com/in/app/singapore-stock-market/id1581523010" target="_blank" class="store-link">
+                                <img src="img/apple.png" alt="Apple App Store" class="app-store-btn">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Section -->
+    <section style="background: linear-gradient(135deg, #f3f4f6 0%, #ffffff 100%); padding: 4rem 2rem; margin-top: 2rem;">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: var(--primary); font-size: 2rem; margin-bottom: 1rem;">Featured Projects</h2>
+                <p>Innovative desktop and web applications built with modern technologies</p>
+            </div>
+
+            <div class="row">
+                <!-- Eyecare Project -->
+                <div class="col-lg-6 col-md-12 mb-4">
+                    <div class="card app-card" style="box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); border: none;">
+                        <div style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); padding: 2rem; text-align: center; color: white; position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255, 255, 255, 0.1); border-radius: 50%;"></div>
+                            <img src="img/eyecare.png" alt="Eyecare Logo" style="max-width: 80px; margin-bottom: 1rem; position: relative; z-index: 1; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));">
+                            <h3 style="color: white; margin-bottom: 0.5rem; font-weight: 800; font-size: 2rem;">Eyecare</h3>
+                            <p style="opacity: 0.95; margin-bottom: 0;">Desktop Eye Exercise Application</p>
+                        </div>
+                        <div class="app-card-body">
+                            <div class="app-badges">
+                                <span class="badge-custom"><i class="fas fa-desktop"></i> Electron App</span>
+                                <span class="badge-custom"><i class="fab fa-apple"></i> Mac Native</span>
+                                <span class="badge-custom"><i class="fab fa-windows"></i> Windows</span>
+                            </div>
+                            <p class="app-description" style="font-size: 0.95rem;">
+                                Eyecare is a professional desktop application designed to help you maintain healthy eyes while working on your computer. Features 6 guided eye exercises including blinking, horizontal/vertical movement, eye rolling, and strategic breaks to reduce digital eye strain and prevent computer vision syndrome.
+                            </p>
+                            <div style="background: #f9fafb; padding: 1rem; border-radius: 8px; margin-bottom: 1.2rem;">
+                                <h6 style="color: var(--primary); font-weight: 700; margin-bottom: 0.8rem;"><i class="fas fa-star"></i> Features</h6>
+                                <ul style="margin: 0; padding: 0; list-style: none; font-size: 0.9rem; color: var(--text);">
+                                    <li><i class="fas fa-check" style="color: var(--secondary); margin-right: 0.5rem;"></i> 6 Exercise Types</li>
+                                    <li><i class="fas fa-check" style="color: var(--secondary); margin-right: 0.5rem;"></i> Guided Eye Movements</li>
+                                    <li><i class="fas fa-check" style="color: var(--secondary); margin-right: 0.5rem;"></i> Strategic Break Reminders</li>
+                                    <li><i class="fas fa-check" style="color: var(--secondary); margin-right: 0.5rem;"></i> No Data Collection - 100% Private</li>
+                                </ul>
+                            </div>
+                            <div class="download-buttons" style="flex-direction: column; gap: 0.6rem;">
+                                <a href="/execs/eyecare-mac.dmg" class="store-link" style="width: 100%;">
+                                    <button style="width: 100%; padding: 0.8rem; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                                        <i class="fab fa-apple"></i> Download for Mac (.dmg)
+                                    </button>
+                                </a>
+                                <a href="/execs/eyecare-windows.exe" class="store-link" style="width: 100%;">
+                                    <button style="width: 100%; padding: 0.8rem; background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                                        <i class="fab fa-windows"></i> Download for Windows (.exe)
+                                    </button>
+                                </a>
+                            </div>
+                            <p style="margin-top: 1rem; font-size: 0.9rem; color: #475569;">
+                                If Microsoft Defender blocks installation, temporarily disable Defender, install Eyecare, then re-enable Defender immediately after installation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tasklovers Project -->
+                <div class="col-lg-6 col-md-12 mb-4">
+                    <div class="card app-card" style="box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); border: none;">
+                        <div style="background: linear-gradient(135deg, #9333ea 0%, #7c3aed 100%); padding: 2rem; text-align: center; color: white; position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255, 255, 255, 0.1); border-radius: 50%;"></div>
+                            <div style="font-size: 3rem; margin-bottom: 1rem; position: relative; z-index: 1;">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <h3 style="color: white; margin-bottom: 0.5rem; font-weight: 800; font-size: 2rem;">Tasklovers</h3>
+                            <p style="opacity: 0.95; margin-bottom: 0;">App download hub for productivity tools</p>
+                        </div>
+                        <div class="app-card-body">
+                            <div class="app-badges">
+                                <span class="badge-custom"><i class="fas fa-globe"></i> App Directory</span>
+                                <span class="badge-custom"><i class="fas fa-link"></i> Download Hub</span>
+                            </div>
+                            <p class="app-description" style="font-size: 0.95rem;">
+                                Tasklovers is a curated download portal with direct links to quality apps. Discover more productivity and utility applications, and download them from one trusted source.
+                            </p>
+                            <div style="background: #f9fafb; padding: 1rem; border-radius: 8px; margin-bottom: 1.2rem;">
+                                <h6 style="color: var(--primary); font-weight: 700; margin-bottom: 0.8rem;"><i class="fas fa-list"></i> What it offers</h6>
+                                <ul style="margin: 0; padding: 0; list-style: none; font-size: 0.9rem; color: var(--text);">
+                                    <li><i class="fas fa-check" style="color: var(--secondary); margin-right: 0.5rem;"></i> Multiple app download links</li>
+                                    <li><i class="fas fa-check" style="color: var(--secondary); margin-right: 0.5rem;"></i> Productivity and utility apps</li>
+                                    <li><i class="fas fa-check" style="color: var(--secondary); margin-right: 0.5rem;"></i> Easy browser access</li>
+                                </ul>
+                            </div>
+                            <div class="download-buttons" style="flex-direction: column; gap: 0.6rem;">
+                                <a href="https://tasklovers.com/" target="_blank" class="store-link" style="width: 100%;">
+                                    <button style="width: 100%; padding: 0.8rem; background: linear-gradient(135deg, #9333ea 0%, #7c3aed 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                                        <i class="fas fa-external-link-alt"></i> Visit Tasklovers.com
+                                    </button>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 footer-section mb-4">
+                    <h3><i class="fas fa-info-circle"></i> About Us</h3>
+                    <p>MyStockInfo provides free access to global stock market tracking applications. Our mission is to empower investors with real-time market data and insights from leading exchanges worldwide.</p>
+                    <p><strong>© 2024 MyStockInfo.com</strong></p>
+                </div>
+                <div class="col-md-4 footer-section mb-4">
+                    <h3><i class="fas fa-envelope"></i> Get In Touch</h3>
+                    <p>
+                        <i class="fas fa-envelope"></i> <a href="mailto:info@mystockinfo.com" style="color: rgba(255, 255, 255, 0.85); text-decoration: none;">info@mystockinfo.com</a>
+                    </p>
+                    <p style="color: rgba(255, 255, 255, 0.85); margin-top: 1rem;">
+                        <strong>Available For:</strong><br>
+                        Questions • Support • Feedback
+                    </p>
+                </div>
+                <div class="col-md-4 footer-section mb-4">
+                    <h3><i class="fas fa-link"></i> Quick Links</h3>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="/">
+                                <i class="fas fa-home"></i> Home
+                            </a>
+                        </li>
+                        <li>
+                            <a href="privacy.php">
+                                <i class="fas fa-shield-alt"></i> Privacy Policy
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" style="color: rgba(255, 255, 255, 0.85);">
+                                <i class="fas fa-file-contract"></i> Terms of Service
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 MyStockInfo.com. All rights reserved. | Providing global stock market insights</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap & jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;f71be7b8849f473d8263966ba77445b4&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+
+</body></html>
